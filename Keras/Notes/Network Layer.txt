@@ -1,0 +1,297 @@
+NETWORK LAYERS
+
+Network layers are the building blocks of a neural network. Each layer performs a specific operation on the input data and passes the result to the next layer.
+
+------------------------------------------------------------
+
+WHAT ARE NETWORK LAYERS?
+
+A network layer is a group of neurons that processes data and transforms it into a more useful representation.
+
+Network layers help:
+• Learn patterns from data
+• Extract important features
+• Reduce noise
+• Improve predictions
+• Solve complex AI problems
+
+------------------------------------------------------------
+
+WHY STUDY NETWORK LAYERS?
+
+Network layers allow us to:
+• Build neural networks
+• Extract useful features automatically
+• Process images, text, audio, and video
+• Improve model accuracy
+• Reduce overfitting
+• Train deep learning systems efficiently
+
+Different layer types perform different tasks and are often combined in one model.
+
+------------------------------------------------------------
+
+DENSE (FULLY CONNECTED) LAYERS
+
+Dense layers are the most common neural network layers.
+
+In a dense layer:
+• Every neuron connects to every neuron in the previous layer
+• Learns relationships between features
+• Can be used as input, hidden, or output layers
+
+Key Components:
+• Units = Number of neurons
+• Activation Function = Controls output
+• Input Shape = Defines input size
+
+Common Activations:
+• ReLU → Hidden layers
+• Sigmoid → Binary classification
+• Softmax → Multi-class classification
+
+------------------------------------------------------------
+
+NORMALIZATION LAYERS
+
+Normalization layers stabilize training by scaling data.
+
+Benefits:
+• Faster training
+• More stable learning
+• Better convergence
+• Reduces internal covariate shift
+
+Batch Normalization:
+• Normalizes data across a batch
+• Applied before activation functions
+• Speeds up training
+
+Layer Normalization:
+• Normalizes across features
+• Works well with small batch sizes
+• Commonly used in NLP and Transformers
+
+------------------------------------------------------------
+
+DROPOUT LAYERS
+
+Dropout layers help prevent overfitting.
+
+How it works:
+• Randomly disables neurons during training
+• Forces the network to learn robust features
+• Improves generalization
+
+Example:
+• Dropout Rate = 0.2
+• 20% of neurons are ignored during training
+
+------------------------------------------------------------
+
+FLATTEN LAYERS
+
+Flatten layers convert multidimensional data into a 1D vector.
+
+Example:
+
+[[1,2],
+ [3,4]]
+
+Becomes:
+
+[1,2,3,4]
+
+Used before passing CNN outputs into Dense layers.
+
+------------------------------------------------------------
+
+POOLING LAYERS
+
+Pooling layers reduce image size while preserving important information.
+
+Benefits:
+• Reduces computations
+• Reduces overfitting
+• Keeps important features
+
+Max Pooling:
+• Takes the largest value from a region
+• Captures dominant features
+
+Average Pooling:
+• Takes the average value from a region
+• Preserves overall information
+
+------------------------------------------------------------
+
+CONVOLUTIONAL (CNN) LAYERS
+
+Convolutional layers are used mainly for image processing.
+
+They use filters (kernels) to scan images and detect patterns.
+
+Features learned:
+• Edges
+• Corners
+• Textures
+• Shapes
+• Objects
+
+Key Parameters:
+• Filters = Number of kernels
+• Kernel Size = Filter dimensions
+• Stride = Filter movement
+• Padding = Extra border pixels
+
+Used in:
+• Computer Vision
+• Face Recognition
+• Medical Imaging
+• Object Detection
+
+------------------------------------------------------------
+
+MULTIPLE CNN LAYERS
+
+Deep CNNs stack many convolutional layers together.
+
+Early Layers Learn:
+• Edges
+• Colors
+• Textures
+
+Middle Layers Learn:
+• Shapes
+• Patterns
+
+Deep Layers Learn:
+• Objects
+• Faces
+• Complex features
+
+------------------------------------------------------------
+
+EMBEDDING LAYERS
+
+Embedding layers convert categories or words into dense vectors.
+
+Used in:
+• NLP
+• Text Classification
+• Language Models
+• Recommendation Systems
+
+Benefits:
+• Captures meaning
+• Learns word relationships
+• Produces compact representations
+
+------------------------------------------------------------
+
+RESIDUAL (SKIP CONNECTION) LAYERS
+
+Residual layers use shortcut connections.
+
+Formula:
+
+Output = F(x) + x
+
+Benefits:
+• Solves vanishing gradient problems
+• Allows very deep networks
+• Improves model accuracy
+
+Commonly used in ResNet architectures.
+
+------------------------------------------------------------
+
+RECURRENT (RNN) LAYERS
+
+RNN layers process sequential data.
+
+Used in:
+• Language Processing
+• Speech Recognition
+• Music Generation
+• Time-Series Forecasting
+
+RNNs remember previous information in a sequence.
+
+------------------------------------------------------------
+
+LSTM LAYERS
+
+LSTM (Long Short-Term Memory) is an advanced RNN.
+
+Purpose:
+• Remembers long-term information
+• Solves vanishing gradient problems
+
+Used in:
+• Chatbots
+• Translation Systems
+• Music Generation
+• Stock Prediction
+
+------------------------------------------------------------
+
+GRU LAYERS
+
+GRU (Gated Recurrent Unit) is a simpler version of LSTM.
+
+Benefits:
+• Faster training
+• Fewer parameters
+• Good sequence learning
+
+Often performs similarly to LSTM.
+
+------------------------------------------------------------
+
+BIDIRECTIONAL LAYERS
+
+Bidirectional layers process sequences in both directions.
+
+Forward:
+Left → Right
+
+Backward:
+Right → Left
+
+Benefits:
+• Better context understanding
+• Improved NLP performance
+
+------------------------------------------------------------
+
+ACTIVATION FUNCTIONS
+
+Activation functions help neural networks learn complex patterns.
+
+ReLU:
+• Most common hidden-layer activation
+• Outputs max(0, x)
+
+Sigmoid:
+• Output range = 0 to 1
+• Used for binary classification
+
+Softmax:
+• Converts outputs to probabilities
+• Used for multi-class classification
+
+------------------------------------------------------------
+
+WHY ARE NETWORK LAYERS IMPORTANT?
+
+Network layers make deep learning possible by:
+
+• Extracting features automatically
+• Learning complex patterns
+• Processing images, text, audio, and video
+• Improving prediction accuracy
+• Supporting deep neural networks
+• Powering modern AI systems
+
+Without network layers, neural networks would not be able to learn meaningful representations from data.
