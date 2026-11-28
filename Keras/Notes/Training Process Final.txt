@@ -1,0 +1,854 @@
+MODEL DEPTH AND COMPLEXITY
+
+Model depth refers to the number of layers in a neural network.
+
+Model complexity refers to how powerful and flexible the network is.
+
+------------------------------------------------------------
+
+WHAT IS MODEL DEPTH?
+
+Depth means the number of layers in a neural network.
+
+Example:
+
+Shallow Network:
+
+Input
+↓
+Hidden Layer
+↓
+Output
+
+Deep Network:
+
+Input
+↓
+Hidden Layer
+↓
+Hidden Layer
+↓
+Hidden Layer
+↓
+Output
+
+More hidden layers = Greater depth
+
+------------------------------------------------------------
+
+WHY IS DEPTH IMPORTANT?
+
+Each layer learns a different level of information.
+
+Example: Image Recognition
+
+Layer 1:
+Learns edges
+
+Layer 2:
+Learns corners
+
+Layer 3:
+Learns shapes
+
+Layer 4:
+Learns objects
+
+Layer 5:
+Learns faces
+
+Deeper networks can learn more complicated patterns.
+
+------------------------------------------------------------
+
+WHAT IS MODEL COMPLEXITY?
+
+Complexity refers to how much information a model can learn.
+
+Complexity increases with:
+
+• More Layers
+• More Neurons
+• More Parameters
+• More Connections
+
+More complexity means more learning power.
+
+------------------------------------------------------------
+
+SHALLOW NETWORKS
+
+Shallow networks have few layers.
+
+Advantages:
+
+• Fast training
+• Less memory
+• Simple implementation
+
+Disadvantages:
+
+• Limited learning ability
+• Can underfit complex data
+
+Best For:
+
+• Small datasets
+• Simple patterns
+
+------------------------------------------------------------
+
+DEEP NETWORKS
+
+Deep networks have many layers.
+
+Advantages:
+
+• Learn complex patterns
+• Better feature extraction
+• Higher performance
+
+Disadvantages:
+
+• Slower training
+• More computation
+• Higher risk of overfitting
+
+Best For:
+
+• Images
+• Speech
+• NLP
+• Complex datasets
+
+------------------------------------------------------------
+
+CHOOSING NETWORK DEPTH
+
+The choice depends on:
+
+• Dataset Size
+• Data Complexity
+• Available Hardware
+• Problem Type
+
+------------------------------------------------------------
+
+SMALL DATASETS
+
+Small datasets usually need:
+
+• Fewer Layers
+• Simpler Networks
+
+Reason:
+
+Deep networks may memorize the training data instead of learning patterns.
+
+This causes:
+
+OVERFITTING
+
+------------------------------------------------------------
+
+LARGE DATASETS
+
+Large datasets can support:
+
+• Deeper Networks
+• More Parameters
+
+Reason:
+
+The network has enough examples to learn general patterns.
+
+------------------------------------------------------------
+
+COMPLEX DATA
+
+Complex data often needs deeper models.
+
+Examples:
+
+• High-resolution images
+• Language translation
+• Speech recognition
+• Video analysis
+
+Simple networks may miss important patterns.
+
+------------------------------------------------------------
+
+TRANSFORMERS
+
+Transformers are advanced neural network architectures.
+
+Introduced In:
+
+"Attention Is All You Need"
+
+By:
+
+Vaswani et al.
+
+------------------------------------------------------------
+
+WHY ARE TRANSFORMERS IMPORTANT?
+
+Transformers are excellent at:
+
+• Understanding context
+• Learning long-range relationships
+• Processing sequences
+
+Used In:
+
+• ChatGPT
+• GPT Models
+• BERT
+• Gemini
+• Claude
+
+------------------------------------------------------------
+
+LONG-RANGE DEPENDENCIES
+
+Long-range dependency means information from far earlier in a sequence affects later predictions.
+
+Example:
+
+"The cat that chased the mouse was hungry."
+
+The model must remember:
+
+"The cat"
+
+to understand:
+
+"was hungry"
+
+Transformers handle this well.
+
+------------------------------------------------------------
+
+MODEL DEPTH VS OVERFITTING
+
+More layers ≠ Always better.
+
+Deep networks can:
+
+• Memorize data
+• Learn noise
+• Overfit
+
+Goal:
+
+Use enough layers to learn patterns but not so many that the model memorizes the dataset.
+
+------------------------------------------------------------
+
+GOOD NETWORK DESIGN
+
+Choose depth according to:
+
+• Problem difficulty
+• Available data
+• Available computing power
+
+Balance:
+
+Learning Power
+vs
+Generalization
+
+------------------------------------------------------------
+
+NEURAL NETWORK APPLICATIONS
+
+Neural networks solve many types of problems.
+
+Examples:
+
+• Image Recognition
+• Speech Recognition
+• Language Translation
+• Music Generation
+• Reinforcement Learning
+• Forecasting
+
+------------------------------------------------------------
+
+MONITORING MODEL PERFORMANCE
+
+Training a model can take:
+
+• Hours
+• Days
+• Weeks
+
+Tracking performance is important.
+
+------------------------------------------------------------
+
+CUMULATIVE REWARD
+
+Used mainly in Reinforcement Learning.
+
+Measures:
+
+Total reward earned by the agent.
+
+Example:
+
+Game Playing Agent
+
+Higher rewards mean better learning.
+
+------------------------------------------------------------
+
+LOSS FUNCTION
+
+Loss measures prediction error.
+
+Low Loss:
+
+Predictions are close to actual values.
+
+High Loss:
+
+Predictions are poor.
+
+Goal:
+
+Minimize Loss
+
+------------------------------------------------------------
+
+RUNNING AVERAGE
+
+Training results are often noisy.
+
+Running Average:
+
+Smooths results
+
+Benefits:
+
+• Easier trend detection
+• Better performance tracking
+
+------------------------------------------------------------
+
+VALIDATION TESTING
+
+The model should be tested on unseen data.
+
+Purpose:
+
+Measure generalization ability.
+
+A model should perform well on:
+
+• Training Data
+• Validation Data
+
+------------------------------------------------------------
+
+EARLY STOPPING
+
+Early Stopping automatically ends training when improvement stops.
+
+Benefits:
+
+• Prevents overfitting
+• Saves computation
+• Speeds experimentation
+
+------------------------------------------------------------
+
+MNIST DATASET
+
+MNIST is one of the most popular datasets in machine learning.
+
+It contains:
+
+• 60,000 Training Images
+• 10,000 Test Images
+
+Digits:
+
+0 – 9
+
+------------------------------------------------------------
+
+WHAT DOES AN MNIST IMAGE LOOK LIKE?
+
+Each image is:
+
+28 × 28 pixels
+
+Grayscale
+
+Pixel Values:
+
+0 = Black
+
+255 = White
+
+------------------------------------------------------------
+
+WHY USE MNIST?
+
+MNIST is:
+
+• Small
+• Clean
+• Easy to use
+• Good for beginners
+
+Often used to learn neural networks.
+
+------------------------------------------------------------
+
+RESHAPING MNIST DATA
+
+Neural networks require numerical vectors.
+
+Original Image:
+
+28 × 28
+
+Total Pixels:
+
+28 × 28 = 784
+
+Reshaped Into:
+
+[784 Values]
+
+This process is called:
+
+Flattening
+
+------------------------------------------------------------
+
+OUTPUT LAYER FOR MNIST
+
+MNIST has:
+
+10 Classes
+
+Digits:
+
+0,1,2,3,4,5,6,7,8,9
+
+Output Layer:
+
+10 Neurons
+
+Activation:
+
+Softmax
+
+------------------------------------------------------------
+
+SOFTMAX
+
+Softmax converts outputs into probabilities.
+
+Example:
+
+Digit 0 = 0.02
+
+Digit 1 = 0.01
+
+Digit 5 = 0.96
+
+Digit 8 = 0.01
+
+Predicted Digit:
+
+5
+
+------------------------------------------------------------
+
+SPARSE CATEGORICAL CROSSENTROPY
+
+Used when labels are integers.
+
+Example:
+
+Digit 5
+
+Stored As:
+
+5
+
+Instead of:
+
+[0,0,0,0,0,1,0,0,0,0]
+
+This saves memory and computation.
+
+------------------------------------------------------------
+
+WHY IS MNIST IMPORTANT?
+
+MNIST demonstrates how neural networks can classify images with high accuracy using surprisingly simple architectures.
+
+------------------------------------------------------------
+
+FEEDFORWARD NEURAL NETWORKS (FNN)
+
+FNNs are the simplest neural networks.
+
+Information flows:
+
+Input
+↓
+Hidden Layers
+↓
+Output
+
+Only forward.
+
+No memory.
+
+------------------------------------------------------------
+
+WHEN TO USE FNNs?
+
+Best For:
+
+• Classification
+• Regression
+• Structured Data
+
+Examples:
+
+• House Price Prediction
+• Customer Churn
+• Credit Risk
+
+------------------------------------------------------------
+
+RECURRENT NEURAL NETWORKS (RNN)
+
+RNNs are designed for sequential data.
+
+Unlike FNNs:
+
+RNNs have memory.
+
+They remember previous information.
+
+------------------------------------------------------------
+
+WHY DO RNNs HAVE MEMORY?
+
+Many tasks depend on previous information.
+
+Examples:
+
+• Stock Prices
+• Music
+• Sentences
+• Speech
+
+The previous values affect future values.
+
+------------------------------------------------------------
+
+EXAMPLE OF SEQUENTIAL DATA
+
+Sentence:
+
+"I am learning machine learning"
+
+Understanding the current word often requires previous words.
+
+RNNs remember these previous words.
+
+------------------------------------------------------------
+
+TIME SERIES DATA
+
+Time series data are observations collected over time.
+
+Examples:
+
+• Stock Prices
+• Weather Data
+• Sales Records
+• Heart Rate Signals
+
+RNNs work well on these datasets.
+
+------------------------------------------------------------
+
+ARIMA MODEL
+
+ARIMA is a traditional statistical model for time-series forecasting.
+
+ARIMA stands for:
+
+AutoRegressive
+Integrated
+Moving Average
+
+------------------------------------------------------------
+
+AR (AUTOREGRESSIVE)
+
+Uses past values to predict future values.
+
+Example:
+
+Today's stock price depends on previous days.
+
+------------------------------------------------------------
+
+I (INTEGRATED)
+
+Uses differencing to remove trends.
+
+Purpose:
+
+Make data more stable.
+
+------------------------------------------------------------
+
+MA (MOVING AVERAGE)
+
+Uses previous prediction errors.
+
+Purpose:
+
+Improve forecasting accuracy.
+
+------------------------------------------------------------
+
+RNN VS ARIMA
+
+ARIMA:
+
+• Traditional statistics
+• Mostly linear relationships
+
+RNN:
+
+• Deep learning
+• Linear and nonlinear relationships
+• Learns automatically
+
+RNNs are often more flexible.
+
+------------------------------------------------------------
+
+LSTM
+
+LSTM stands for:
+
+Long Short-Term Memory
+
+It is an improved version of RNN.
+
+------------------------------------------------------------
+
+WHY WAS LSTM CREATED?
+
+Standard RNNs suffer from:
+
+Vanishing Gradients
+
+Meaning:
+
+They forget information from far in the past.
+
+LSTMs solve this problem.
+
+------------------------------------------------------------
+
+ADVANTAGES OF LSTM
+
+• Remembers long-term information
+• Handles long sequences
+• Better forecasting
+• Strong NLP performance
+
+------------------------------------------------------------
+
+BACHBOT
+
+BachBot is an AI system designed to compose music in the style of J.S. Bach.
+
+It uses:
+
+LSTM Networks
+
+------------------------------------------------------------
+
+WHY USE LSTM FOR MUSIC?
+
+Music is sequential.
+
+A note depends on:
+
+• Previous notes
+• Previous rhythms
+• Previous harmonies
+
+LSTM remembers earlier parts of a composition.
+
+------------------------------------------------------------
+
+BACHBOT PREPROCESSING
+
+Before training:
+
+• Music is converted into tokens
+• Notes become numbers
+• Durations become symbols
+• Sequences become machine-readable
+
+This is called:
+
+Tokenization
+
+------------------------------------------------------------
+
+EMBEDDING LAYER
+
+The embedding layer converts tokens into dense vectors.
+
+Example:
+
+Note 60
+
+↓
+
+Dense Vector
+
+[0.25, 0.81, 0.43]
+
+Benefits:
+
+• Smaller representations
+• Better learning
+
+------------------------------------------------------------
+
+TEACHER FORCING
+
+Teacher Forcing is a special training technique for RNNs and LSTMs.
+
+------------------------------------------------------------
+
+WHAT IS TEACHER FORCING?
+
+Instead of using its own prediction,
+
+the model is given the correct answer from the training data.
+
+------------------------------------------------------------
+
+EXAMPLE
+
+Actual Sequence:
+
+A → B → C → D
+
+Without Teacher Forcing:
+
+A → Predict B
+B → Predict C
+C → Predict D
+
+Errors can accumulate.
+
+------------------------------------------------------------
+
+WITH TEACHER FORCING
+
+A → Correct B
+B → Correct C
+C → Correct D
+
+The model always learns from correct examples.
+
+------------------------------------------------------------
+
+BENEFITS OF TEACHER FORCING
+
+• Faster convergence
+• More stable training
+• Better learning
+
+------------------------------------------------------------
+
+DRAWBACK OF TEACHER FORCING
+
+During real use:
+
+The correct answer is unavailable.
+
+The model must rely on its own predictions.
+
+This difference can reduce performance.
+
+------------------------------------------------------------
+
+RETURN SEQUENCES = TRUE
+
+In an LSTM:
+
+return_sequences=True
+
+returns output from every time step.
+
+Example:
+
+Input:
+
+A B C D
+
+Output:
+
+O1 O2 O3 O4
+
+instead of only:
+
+O4
+
+Needed when stacking multiple LSTM layers.
+
+------------------------------------------------------------
+
+TIMEDISTRIBUTED LAYER
+
+Applies the same Dense layer to every time step.
+
+Example:
+
+Music Notes:
+
+N1 N2 N3 N4
+
+Prediction generated for every note position.
+
+Used heavily in sequence generation.
+
+------------------------------------------------------------
+
+WHY ARE RNNs AND LSTMs IMPORTANT?
+
+They allow neural networks to:
+
+• Remember history
+• Process sequences
+• Generate text
+• Forecast time series
+• Compose music
+• Translate languages
+
+Without recurrent models, many modern AI applications would not exist.
