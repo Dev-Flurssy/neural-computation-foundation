@@ -1,0 +1,760 @@
+TUNING OUR NETWORK
+
+Network tuning is the process of improving a machine learning model by adjusting its settings and evaluating its performance.
+
+------------------------------------------------------------
+
+WHAT IS NETWORK TUNING?
+
+Machine learning is an iterative process.
+
+We rarely build a model once and get perfect results.
+
+Instead:
+
+• Build Model
+• Train Model
+• Evaluate Results
+• Adjust Parameters
+• Train Again
+• Repeat
+
+This process is called model tuning.
+
+------------------------------------------------------------
+
+WHY TUNE A NETWORK?
+
+A poorly tuned network may:
+
+• Learn too slowly
+• Overfit training data
+• Underfit training data
+• Produce poor predictions
+• Waste computational resources
+
+Tuning helps improve:
+
+• Accuracy
+• Generalization
+• Stability
+• Training speed
+
+------------------------------------------------------------
+
+WHAT ARE HYPERPARAMETERS?
+
+Hyperparameters are values chosen before training begins.
+
+Unlike weights and biases:
+
+• Hyperparameters are chosen by us
+• Weights are learned automatically
+
+Examples:
+
+• Number of layers
+• Number of neurons
+• Learning rate
+• Batch size
+• Epochs
+• Activation functions
+
+------------------------------------------------------------
+
+TYPES OF HYPERPARAMETERS
+
+There are two main categories.
+
+------------------------------------------------------------
+
+MODEL HYPERPARAMETERS
+
+These define the structure of the network.
+
+Examples:
+
+• Number of Layers
+• Number of Neurons
+• Activation Functions
+• Dropout Rate
+
+These determine the architecture of the model.
+
+------------------------------------------------------------
+
+ALGORITHM HYPERPARAMETERS
+
+These control how learning happens.
+
+Examples:
+
+• Learning Rate
+• Batch Size
+• Number of Epochs
+• Optimization Algorithm
+
+These affect the training process.
+
+------------------------------------------------------------
+
+BIAS AND VARIANCE
+
+Two important concepts in machine learning are:
+
+• Bias
+• Variance
+
+Understanding them helps diagnose model problems.
+
+------------------------------------------------------------
+
+WHAT IS BIAS?
+
+Bias refers to a model that is too simple.
+
+A model with high bias cannot learn enough patterns.
+
+This is called:
+
+UNDERFITTING
+
+Example:
+
+Trying to predict house prices using only house color.
+
+The model ignores important information.
+
+------------------------------------------------------------
+
+SIGNS OF HIGH BIAS
+
+• Low training accuracy
+• Low validation accuracy
+• Poor performance everywhere
+
+The model is too simple.
+
+------------------------------------------------------------
+
+WHAT IS VARIANCE?
+
+Variance refers to a model that memorizes training data.
+
+This is called:
+
+OVERFITTING
+
+The model performs well on training data but poorly on unseen data.
+
+------------------------------------------------------------
+
+SIGNS OF HIGH VARIANCE
+
+Training Accuracy:
+98%
+
+Validation Accuracy:
+75%
+
+The model memorized instead of learning.
+
+------------------------------------------------------------
+
+BIAS-VARIANCE TRADEOFF
+
+Usually:
+
+Reducing bias increases variance.
+
+Reducing variance increases bias.
+
+Goal:
+
+Low Bias
++
+Low Variance
+
+This produces a model that generalizes well.
+
+------------------------------------------------------------
+
+UNDERFITTING
+
+Underfitting occurs when the model is too weak.
+
+Characteristics:
+
+• High training error
+• High validation error
+
+Solutions:
+
+• Add more layers
+• Add more neurons
+• Train longer
+• Change architecture
+
+------------------------------------------------------------
+
+OVERFITTING
+
+Overfitting occurs when the model memorizes training data.
+
+Characteristics:
+
+• Low training error
+• High validation error
+
+Solutions:
+
+• Get more data
+• Use dropout
+• Use regularization
+• Data augmentation
+• Simplify model
+
+------------------------------------------------------------
+
+COMMON METHODS TO REDUCE OVERFITTING
+
+Dropout
+
+• Randomly disables neurons
+• Prevents memorization
+
+------------------------------------------------------------
+
+Batch Normalization
+
+• Normalizes activations
+• Improves generalization
+
+------------------------------------------------------------
+
+L1 Regularization (Lasso)
+
+• Penalizes large weights
+• Encourages simpler models
+
+------------------------------------------------------------
+
+L2 Regularization (Ridge)
+
+• Reduces excessive weight growth
+• Improves stability
+
+------------------------------------------------------------
+
+Teacher Forcing
+
+• Used mainly in sequence models
+• Helps faster and more stable learning
+
+------------------------------------------------------------
+
+GET MORE DATA
+
+The best solution to overfitting is often:
+
+More Data
+
+More examples help the model learn general patterns instead of memorizing.
+
+------------------------------------------------------------
+
+KERAS TUNER
+
+Keras Tuner is a tool that automatically finds good hyperparameters.
+
+Instead of manually testing:
+
+100 Models
+
+Keras Tuner can test them automatically.
+
+------------------------------------------------------------
+
+WHY USE KERAS TUNER?
+
+Without Keras Tuner:
+
+Try 10 Layers
+
+Try 20 Layers
+
+Try ReLU
+
+Try Tanh
+
+Try Learning Rate = 0.001
+
+Try Learning Rate = 0.0001
+
+This becomes very time consuming.
+
+Keras Tuner automates this process.
+
+------------------------------------------------------------
+
+WHAT CAN KERAS TUNER OPTIMIZE?
+
+• Number of Layers
+• Number of Units
+• Learning Rate
+• Activation Function
+• Dropout
+• Batch Size
+• Many Other Parameters
+
+------------------------------------------------------------
+
+KERAS TUNER SEARCH METHODS
+
+There are three major search methods.
+
+------------------------------------------------------------
+
+RANDOM SEARCH
+
+Randomly selects parameter combinations.
+
+Example:
+
+Trial 1:
+64 Units
+
+Trial 2:
+128 Units
+
+Trial 3:
+256 Units
+
+Simple but not always efficient.
+
+------------------------------------------------------------
+
+HYPERBAND
+
+HyperBand intelligently allocates resources.
+
+Benefits:
+
+• Faster search
+• Less computation
+• Efficient parameter selection
+
+Most commonly used.
+
+------------------------------------------------------------
+
+BAYESIAN OPTIMIZATION
+
+Uses previous trial results to guide future searches.
+
+Advantages:
+
+• Smarter search
+• Often finds better parameters
+• Fewer trials needed
+
+------------------------------------------------------------
+
+SEARCH SPACE
+
+The search space defines what values Keras Tuner can test.
+
+Example:
+
+Number of Layers:
+
+1 to 5
+
+Activation Function:
+
+• ReLU
+• Tanh
+
+Learning Rate:
+
+• 0.01
+• 0.001
+• 0.0001
+
+The tuner searches within these choices.
+
+------------------------------------------------------------
+
+EXAMPLE OF TUNABLE PARAMETERS
+
+Number of Hidden Layers:
+
+1 - 5
+
+Units Per Layer:
+
+16 - 1024
+
+Activation:
+
+ReLU or Tanh
+
+Learning Rate:
+
+0.01
+0.001
+0.0001
+
+Dropout:
+
+True or False
+
+------------------------------------------------------------
+
+BEST MODEL SELECTION
+
+The tuner trains many models.
+
+Then compares:
+
+• Validation Accuracy
+• Validation Loss
+
+The model with the best score is selected.
+
+Example:
+
+Model A:
+99.4% Accuracy
+
+Model B:
+99.2% Accuracy
+
+Model A is chosen.
+
+------------------------------------------------------------
+
+DISADVANTAGE OF TUNING
+
+Hyperparameter tuning can be expensive.
+
+Example:
+
+One model:
+2 minutes
+
+100 models:
+200 minutes
+
+Benefits are often worth the cost.
+
+------------------------------------------------------------
+
+CUSTOMIZATION IN KERAS
+
+Keras allows us to build networks in three different ways.
+
+------------------------------------------------------------
+
+SEQUENTIAL API
+
+Simplest approach.
+
+Layers are connected one after another.
+
+Example:
+
+Input
+↓
+Dense
+↓
+Dense
+↓
+Output
+
+Good for beginner projects.
+
+------------------------------------------------------------
+
+FUNCTIONAL API
+
+More flexible.
+
+Allows:
+
+• Multiple Inputs
+• Multiple Outputs
+• Branching Networks
+• Shared Layers
+
+Used for advanced architectures.
+
+------------------------------------------------------------
+
+MODEL SUBCLASSING
+
+Most flexible method.
+
+Allows:
+
+• Custom Layers
+• Custom Training Loops
+• Custom Loss Functions
+
+Most advanced approach.
+
+------------------------------------------------------------
+
+FUNCTIONAL API
+
+The Functional API treats networks as graphs instead of straight lines.
+
+Example:
+
+Input A
+       \
+        Hidden Layer
+       /
+Input B
+
+Multiple paths can exist.
+
+------------------------------------------------------------
+
+ADVANTAGES OF FUNCTIONAL API
+
+• Multiple Inputs
+• Multiple Outputs
+• Shared Layers
+• Branching Structures
+• ResNet Architectures
+• GAN Architectures
+
+Used extensively in modern deep learning.
+
+------------------------------------------------------------
+
+CUSTOM MODELS
+
+Custom Models combine layers into reusable components.
+
+Advantages:
+
+• Cleaner code
+• Reusable architecture
+• Easier maintenance
+
+Useful for large projects.
+
+------------------------------------------------------------
+
+SIAMESE NETWORKS
+
+A Siamese Network contains two identical subnetworks.
+
+Both networks:
+
+• Share architecture
+• Share weights
+• Process different inputs
+
+------------------------------------------------------------
+
+WHY USE SIAMESE NETWORKS?
+
+Used to compare similarity.
+
+Examples:
+
+• Face Verification
+• Signature Verification
+• Fingerprints
+• Product Matching
+
+------------------------------------------------------------
+
+SIAMESE NETWORK WORKFLOW
+
+Image A
+      \
+       Shared CNN
+      /
+Image B
+
+↓
+
+Feature Vectors
+
+↓
+
+Distance Calculation
+
+↓
+
+Similarity Score
+
+------------------------------------------------------------
+
+EUCLIDEAN DISTANCE
+
+Measures how similar two feature vectors are.
+
+Small Distance:
+
+More Similar
+
+Large Distance:
+
+Less Similar
+
+Used commonly in Siamese Networks.
+
+------------------------------------------------------------
+
+MODEL SELECTION
+
+Model Selection means choosing the most suitable architecture.
+
+Different problems require different models.
+
+------------------------------------------------------------
+
+CNN (CONVOLUTIONAL NEURAL NETWORK)
+
+Best For:
+
+• Images
+• Computer Vision
+• Object Detection
+• Face Recognition
+
+CNNs learn spatial features.
+
+------------------------------------------------------------
+
+RNN (RECURRENT NEURAL NETWORK)
+
+Best For:
+
+• Sequences
+• Text
+• Speech
+• Time Series
+
+RNNs learn temporal relationships.
+
+------------------------------------------------------------
+
+LSTM
+
+Best For:
+
+• Long Sequences
+• Language Modeling
+• Translation
+• Music Generation
+
+LSTMs solve memory problems in standard RNNs.
+
+------------------------------------------------------------
+
+GRU
+
+Best For:
+
+• Sequence Data
+• NLP
+• Forecasting
+
+GRUs are simpler and faster than LSTMs.
+
+------------------------------------------------------------
+
+GAN (GENERATIVE ADVERSARIAL NETWORK)
+
+Best For:
+
+• Image Generation
+• Deepfakes
+• Art Creation
+• Synthetic Data
+
+GANs generate new data instead of classifying data.
+
+------------------------------------------------------------
+
+AUTOENCODERS
+
+Best For:
+
+• Compression
+• Noise Reduction
+• Anomaly Detection
+
+They learn compact representations of data.
+
+------------------------------------------------------------
+
+FACTORS AFFECTING MODEL SELECTION
+
+Consider:
+
+• Dataset Size
+• Data Quality
+• Hardware Resources
+• Required Accuracy
+• Response Time
+• Problem Type
+
+------------------------------------------------------------
+
+MODEL COMPLEXITY
+
+Simple Models:
+
+• Faster
+• Easier to train
+• May underfit
+
+Complex Models:
+
+• More powerful
+• More accurate
+• Higher risk of overfitting
+
+Balance is important.
+
+------------------------------------------------------------
+
+PRETRAINED MODELS
+
+Pretrained models are often the best starting point.
+
+Examples:
+
+• ResNet
+• VGG16
+• EfficientNet
+• BERT
+
+Benefits:
+
+• Less data required
+• Faster development
+• Strong performance
+
+------------------------------------------------------------
+
+WHY IS NETWORK TUNING IMPORTANT?
+
+Network tuning helps find the best combination of hyperparameters for a problem.
+
+Good tuning can:
+
+• Increase accuracy
+• Reduce errors
+• Improve generalization
+• Prevent overfitting
+• Speed up training
+
+A well-tuned simple model often performs better than a poorly tuned complex model.
