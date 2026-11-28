@@ -1,0 +1,782 @@
+THE TRAINING PROCESS
+
+The training process is the complete workflow used to prepare data, train a machine learning model, evaluate its performance, and deploy it into real-world applications.
+
+------------------------------------------------------------
+
+WHAT IS THE TRAINING PROCESS?
+
+Many beginners think we can simply load a dataset into a model and instantly get accurate predictions.
+
+In reality, machine learning requires several steps before training can begin.
+
+Typical Workflow:
+
+• Load Data
+• Clean Data
+• Process Data
+• Split Data
+• Train Model
+• Evaluate Model
+• Deploy Model
+
+This process is repeated many times until good results are achieved.
+
+------------------------------------------------------------
+
+WHY IS THE TRAINING PROCESS IMPORTANT?
+
+Raw data usually contains:
+
+• Missing values
+• Errors
+• Different formats
+• Duplicate records
+• Noise
+• Unnecessary features
+
+The training process fixes these problems.
+
+Benefits:
+
+• Better accuracy
+• Faster training
+• Improved predictions
+• Better generalization
+
+Without proper preprocessing, even advanced neural networks perform poorly.
+
+------------------------------------------------------------
+
+DATA LOADING
+
+Data loading is the process of importing data into Python.
+
+Common Data Sources:
+
+• CSV Files
+• Excel Files
+• SQL Databases
+• APIs
+• URLs
+• Images
+• Audio Files
+
+Popular Libraries:
+
+• Pandas
+• NumPy
+• TensorFlow
+
+------------------------------------------------------------
+
+PANDAS DATAFRAME
+
+A DataFrame is a table-like structure used to store data.
+
+Example:
+
+Name     Age
+John      20
+Mary      25
+
+Advantages:
+
+• Easy data analysis
+• Easy filtering
+• Easy preprocessing
+• Easy machine learning integration
+
+------------------------------------------------------------
+
+EXPLORING DATA
+
+Before training a model, we must understand the data.
+
+Useful Functions:
+
+data.head()
+
+Shows first few rows.
+
+------------------------------------------------------------
+
+data.shape
+
+Shows:
+
+(Number of Rows, Number of Columns)
+
+Example:
+
+(1000, 20)
+
+Means:
+
+• 1000 records
+• 20 features
+
+------------------------------------------------------------
+
+data.describe()
+
+Shows numerical statistics:
+
+• Mean
+• Standard Deviation
+• Minimum
+• Maximum
+• Quartiles
+
+Useful for numerical datasets.
+
+------------------------------------------------------------
+
+data.info()
+
+Shows:
+
+• Data Types
+• Memory Usage
+• Missing Values
+
+Example:
+
+Age       int64
+Salary    float64
+
+------------------------------------------------------------
+
+MISSING VALUES DETECTION
+
+Missing data is common.
+
+Pandas provides:
+
+data.isnull()
+
+Returns locations of missing values.
+
+------------------------------------------------------------
+
+data.isnull().sum()
+
+Returns total missing values in each column.
+
+Example:
+
+Age       5
+Salary    2
+
+Meaning:
+
+Age has 5 missing values.
+
+------------------------------------------------------------
+
+NUMPY ARRAY AND TENSORS
+
+Machine learning models work with numbers.
+
+A Pandas DataFrame can be converted into:
+
+NumPy Array:
+
+numpy.array(data)
+
+Tensor:
+
+tf.convert_to_tensor(data)
+
+This converts table data into machine-readable format.
+
+------------------------------------------------------------
+
+FEATURE ENGINEERING
+
+Feature Engineering means creating new useful features.
+
+Example:
+
+Original Features:
+
+Age
+Weight
+
+Created Feature:
+
+BMI
+
+Another Example:
+
+Has_Disease
+
+Created from:
+
+Diabetes
+Asthma
+Heart Disease
+
+Feature Engineering often improves model performance.
+
+------------------------------------------------------------
+
+LOADING IMAGE DATASETS
+
+Image datasets are usually stored in folders.
+
+Example:
+
+animals/
+
+    cats/
+        cat1.jpg
+        cat2.jpg
+
+    dogs/
+        dog1.jpg
+        dog2.jpg
+
+Keras can automatically load these images.
+
+------------------------------------------------------------
+
+IMAGE LABELS
+
+Labels represent the correct answer.
+
+Example:
+
+Cat Image → Label = Cat
+
+Dog Image → Label = Dog
+
+Keras can generate labels automatically using directory names.
+
+------------------------------------------------------------
+
+BATCH SIZE
+
+Images are processed in groups called batches.
+
+Example:
+
+Batch Size = 32
+
+Means:
+
+32 images are processed together before updating weights.
+
+Benefits:
+
+• Faster training
+• Better GPU utilization
+• More stable learning
+
+------------------------------------------------------------
+
+VALIDATION SPLIT
+
+Validation data is used during training to evaluate model performance.
+
+Example:
+
+Dataset = 1000 Images
+
+Validation Split = 0.2
+
+Results:
+
+• 800 Training Images
+• 200 Validation Images
+
+------------------------------------------------------------
+
+DATA PROCESSING
+
+Data processing prepares raw data for machine learning.
+
+Goals:
+
+• Clean data
+• Convert formats
+• Handle missing values
+• Normalize values
+• Create useful features
+
+------------------------------------------------------------
+
+DATASET SPLITTING
+
+A dataset is usually divided into three parts.
+
+------------------------------------------------------------
+
+TRAINING SET
+
+Used to teach the model.
+
+The model learns patterns from this data.
+
+Example:
+
+80,000 samples
+
+------------------------------------------------------------
+
+VALIDATION (DEVELOPMENT) SET
+
+Used during model development.
+
+Purpose:
+
+• Compare models
+• Tune parameters
+• Detect overfitting
+
+The model does NOT learn from this dataset.
+
+------------------------------------------------------------
+
+TEST SET
+
+Used only at the end.
+
+Purpose:
+
+Measure real-world performance.
+
+The model never sees this data during training.
+
+------------------------------------------------------------
+
+COMMON DATA SPLITS
+
+Small Dataset:
+
+• Training = 60%
+• Validation = 20%
+• Testing = 20%
+
+Large Dataset:
+
+• Training = 99%
+• Validation = 0.5%
+• Testing = 0.5%
+
+------------------------------------------------------------
+
+WHY SPLIT DATA?
+
+Without splitting data:
+
+The model may memorize training examples.
+
+This is called:
+
+OVERFITTING
+
+The model appears good during training but performs poorly on new data.
+
+------------------------------------------------------------
+
+CATEGORICAL DATA
+
+Categorical data contains labels instead of numbers.
+
+Examples:
+
+• Apple
+• Orange
+• Banana
+
+Neural networks require numbers.
+
+Therefore categories must be converted.
+
+------------------------------------------------------------
+
+INTEGER ENCODING
+
+Assign integers to categories.
+
+Example:
+
+Apple = 1
+
+Orange = 2
+
+Banana = 3
+
+Problem:
+
+The model may incorrectly assume:
+
+Banana > Orange > Apple
+
+because of numerical ordering.
+
+------------------------------------------------------------
+
+ONE-HOT ENCODING
+
+Creates binary columns.
+
+Example:
+
+Apple
+
+[1,0,0]
+
+Orange
+
+[0,1,0]
+
+Banana
+
+[0,0,1]
+
+Benefits:
+
+• No false ordering
+• Better for neural networks
+
+------------------------------------------------------------
+
+IMAGE PREPROCESSING
+
+Images require preprocessing before entering a CNN.
+
+Steps:
+
+• Load Image
+• Resize Image
+• Convert to Tensor
+• Normalize Pixels
+
+------------------------------------------------------------
+
+IMAGE RESIZING
+
+Neural networks expect fixed image sizes.
+
+Example:
+
+VGG16 requires:
+
+224 × 224 × 3
+
+Meaning:
+
+• Width = 224
+• Height = 224
+• RGB Channels = 3
+
+------------------------------------------------------------
+
+PRETRAINED MODELS
+
+A pretrained model has already been trained on a massive dataset.
+
+Examples:
+
+• VGG16
+• ResNet
+• EfficientNet
+• MobileNet
+
+Benefits:
+
+• Faster training
+• Less data required
+• High accuracy
+
+------------------------------------------------------------
+
+TRANSFER LEARNING
+
+Transfer Learning means reusing a pretrained model for a new task.
+
+Example:
+
+Pretrained Model:
+
+Recognizes 1000 ImageNet objects.
+
+New Task:
+
+Recognize cats and dogs only.
+
+Instead of training from scratch:
+
+Reuse learned features.
+
+------------------------------------------------------------
+
+NORMALIZATION
+
+Normalization scales values to a common range.
+
+Example:
+
+Original:
+
+0 - 255
+
+Normalized:
+
+0 - 1
+
+Formula:
+
+(x - min) / (max - min)
+
+Benefits:
+
+• Faster learning
+• Stable gradients
+• Improved accuracy
+
+------------------------------------------------------------
+
+STANDARDIZATION
+
+Standardization transforms values so that:
+
+Mean = 0
+
+Standard Deviation = 1
+
+Formula:
+
+(x - mean) / standard deviation
+
+Benefits:
+
+• Makes variables comparable
+• Improves optimization
+
+------------------------------------------------------------
+
+STANDARDSCALER
+
+StandardScaler performs standardization.
+
+Output:
+
+Mean = 0
+
+Standard Deviation = 1
+
+Used when features have different scales.
+
+------------------------------------------------------------
+
+MINMAXSCALER
+
+MinMaxScaler scales values into a fixed range.
+
+Usually:
+
+0 → 1
+
+Example:
+
+255 becomes 1
+
+127 becomes 0.5
+
+Commonly used for image pixels.
+
+------------------------------------------------------------
+
+MISSING DATA
+
+Missing values occur when information is unavailable.
+
+Example:
+
+Age = NaN
+
+Salary = NaN
+
+NaN means:
+
+Not a Number
+
+------------------------------------------------------------
+
+REMOVING MISSING DATA
+
+Method:
+
+dropna()
+
+Deletes rows or columns containing missing values.
+
+Benefits:
+
+• Simple
+• Fast
+
+Disadvantages:
+
+• Loss of information
+
+------------------------------------------------------------
+
+FILLING MISSING DATA
+
+Method:
+
+fillna()
+
+Replaces missing values.
+
+Options:
+
+• Fill with 0
+• Fill with Mean
+• Fill with Median
+• Fill with Previous Value
+• Fill with Next Value
+
+------------------------------------------------------------
+
+IMPUTATION
+
+Imputation estimates missing values.
+
+Example:
+
+Ages:
+
+20
+25
+NaN
+30
+
+Mean:
+
+25
+
+Missing value becomes:
+
+25
+
+Common Strategies:
+
+• Mean
+• Median
+• Most Frequent Value
+
+------------------------------------------------------------
+
+DATA AUGMENTATION
+
+Data augmentation creates new training samples from existing data.
+
+Purpose:
+
+• Increase dataset size
+• Reduce overfitting
+• Improve accuracy
+
+------------------------------------------------------------
+
+IMAGE AUGMENTATION
+
+Creates modified versions of images.
+
+Techniques:
+
+• Rotation
+• Flipping
+• Cropping
+• Zooming
+• Scaling
+• Sharpening
+• Blurring
+
+Example:
+
+Original Cat Image
+
+↓
+
+Rotate 20°
+
+↓
+
+New Training Image
+
+------------------------------------------------------------
+
+TEXT AUGMENTATION
+
+Creates alternative text samples.
+
+Techniques:
+
+• Synonym Replacement
+• Word Substitution
+• Back Translation
+
+Example:
+
+Original:
+
+"I am happy."
+
+Back Translation:
+
+"I feel happy."
+
+------------------------------------------------------------
+
+AUDIO AUGMENTATION
+
+Creates modified audio samples.
+
+Techniques:
+
+• Noise Injection
+• Speed Changes
+• Pitch Changes
+• Volume Changes
+
+Benefits:
+
+Improves speech-recognition models.
+
+------------------------------------------------------------
+
+KERAS DATA AUGMENTATION LAYERS
+
+Keras provides built-in augmentation tools.
+
+Examples:
+
+• RandomRotation()
+• RandomCrop()
+• RandomFlip()
+• Rescaling()
+• Resizing()
+
+These generate new training examples automatically.
+
+------------------------------------------------------------
+
+WHY IS THE TRAINING PROCESS IMPORTANT?
+
+The training process transforms raw data into high-quality machine learning input.
+
+It helps:
+
+• Clean data
+• Build better features
+• Prevent overfitting
+• Improve accuracy
+• Improve generalization
+• Create reliable AI systems
+
