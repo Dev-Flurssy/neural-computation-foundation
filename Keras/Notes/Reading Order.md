@@ -9,4 +9,8 @@
 9. Keras Models
 10. Keras Layers API
 11. Keras Input Layer
-12. Keras.Conv2D Class
+12. Network Layer
+13. Training Process
+14. Training Process Cont
+15. Training Process Final
+16. Keras.Conv2D Class
