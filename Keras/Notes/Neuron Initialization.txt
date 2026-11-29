@@ -262,7 +262,6 @@ OUTPUT LAYER
 The output layer produces the final prediction.
 
 Examples:
-
 Binary Classification:
 Output: Cat or Not Cat
 
@@ -277,9 +276,7 @@ Output: Predicted House Price
 FEEDFORWARD NETWORK
 
 The simplest neural network architecture is called a Feedforward Network.
-
-Data flows only in one direction:
-Input → Hidden Layer → Output
+Data flows only in one direction: Input → Hidden Layer → Output
 
 Characteristics:
 • Simple design
@@ -293,7 +290,6 @@ In Keras, feedforward layers are created using: Dense()
 WHAT ARE WEIGHTS?
 
 Connections between neurons contain weights.
-
 A weight determines:
 • The importance of an input
 • How strongly neurons influence one another

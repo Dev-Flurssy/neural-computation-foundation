@@ -247,14 +247,11 @@ Dense(10, activation='softmax')
 
 HOW A DENSE NETWORK WORKS
 
-Input Layer:
-Receives data
+Input Layer: Receives data
 ↓
-Hidden Layers:
-Learn patterns
+Hidden Layers: Learn patterns
 ↓
-Output Layer:
-Produces prediction
+Output Layer: Produces prediction
 
 Example:
 Student Features
@@ -526,9 +523,7 @@ Original:
 
 Shape: (2, 2)
 
-After Flatten:
-[1,2,3,4]
-
+After Flatten: [1, 2, 3, 4]
 Shape: (4,)
 
 ------------------------------------------------------------
@@ -728,7 +723,6 @@ Filters = Number of feature detectors.
 
 Example:
 32 Filters
-
 Means: 32 different feature maps are generated.
 
 ------------------------------------------------------------
@@ -784,7 +778,6 @@ Output keeps the same size.
 CNN INPUT SHAPE
 
 Grayscale Image: (28, 28, 1)
-
 28 width
 28 height
 1 channel
@@ -858,7 +851,6 @@ Examples:
 • EfficientNet
 
 Earlier layers learn simple features.
-
 Deeper layers learn abstract features.
 
 ------------------------------------------------------------
@@ -866,7 +858,6 @@ Deeper layers learn abstract features.
 CHECKERBOARD ARTIFACT
 
 A common CNN problem during image generation.
-
 Looks like: Square grid patterns appearing in images.
 
 ------------------------------------------------------------
