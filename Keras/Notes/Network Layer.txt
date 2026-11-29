@@ -68,7 +68,6 @@ Dense Layer learns:
 WHY ARE DENSE LAYERS IMPORTANT?
 
 Dense Layers:
-
 • Learn complex relationships
 • Make predictions
 • Perform classification
@@ -110,7 +109,7 @@ Without activation functions: The network behaves like simple linear equations.
 RELU ACTIVATION
 
 ReLU stands for: Rectified Linear Unit
-Formula: f(x) = max(0,x)
+Formula: f(x) = max(0, x)
 
 Example:
 Input = -5 → Output = 0
@@ -298,5 +297,593 @@ They:
 • Connect different parts of a model
 
 Nearly every neural network contains Dense Layers.
+
+------------------------------------------------------------
+
+NORMALIZATION LAYERS
+
+Normalization layers help stabilize and speed up neural network training.
+
+------------------------------------------------------------
+
+WHAT IS NORMALIZATION?
+
+Normalization adjusts values so that they have:
+• Mean ≈ 0
+• Variance ≈ 1
+
+This makes learning easier for the neural network.
+
+------------------------------------------------------------
+
+WHY USE NORMALIZATION?
+
+Without normalization:
+• Training becomes unstable
+• Learning becomes slower
+• Gradients may become very large or very small
+
+Normalization helps:
+• Faster training
+• Better convergence
+• More stable learning
+• Better accuracy
+
+------------------------------------------------------------
+
+BATCH NORMALIZATION
+
+Batch Normalization normalizes data across a mini-batch.
+
+It keeps:
+• Mean close to 0
+• Standard deviation close to 1
+
+------------------------------------------------------------
+
+WHY USE BATCH NORMALIZATION?
+
+During training: Weights constantly change.
+This causes the outputs of layers to change continuously.
+This problem is called: Internal Covariate Shift
+
+------------------------------------------------------------
+
+INTERNAL COVARIATE SHIFT
+
+As earlier layers learn, the input distribution seen by later layers changes.
+The network constantly has to readjust.
+Batch Normalization reduces this problem.
+
+------------------------------------------------------------
+
+WHERE IS BATCH NORMALIZATION USED?
+
+Usually:
+Dense Layer
+↓
+BatchNormalization
+↓
+Activation Function
+
+Example:
+Dense(64)
+↓
+BatchNormalization()
+↓
+Activation("relu")
+
+------------------------------------------------------------
+
+ADVANTAGES OF BATCH NORMALIZATION
+
+• Faster training
+• More stable learning
+• Higher learning rates possible
+• Reduces overfitting
+• Better gradient flow
+
+------------------------------------------------------------
+
+LAYER NORMALIZATION
+
+Layer Normalization is similar to Batch Normalization.
+But it normalizes across features rather than batches.
+
+------------------------------------------------------------
+
+BATCH NORMALIZATION VS LAYER NORMALIZATION
+
+BatchNorm: 
+Normalizes across: Samples in a batch
+
+LayerNorm:
+Normalizes across: Features in a layer
+
+------------------------------------------------------------
+
+WHEN IS LAYER NORMALIZATION USEFUL?
+
+Layer Normalization works well when:
+• Batch sizes are small
+• Batch sizes change
+• Sequence models are used
+
+Commonly used in:
+• Transformers
+• NLP Models
+• LLMs
+
+------------------------------------------------------------
+
+WHY IS LAYER NORMALIZATION IMPORTANT?
+
+Unlike BatchNorm: It does not depend on batch size.
+This makes it very useful in language models.
+
+------------------------------------------------------------
+
+DROPOUT LAYERS
+
+Dropout layers help prevent overfitting.
+
+------------------------------------------------------------
+
+WHAT IS DROPOUT?
+
+Dropout randomly turns off neurons during training.
+
+Example:
+100 neurons
+Dropout = 0.2
+20 neurons are randomly disabled.
+80 neurons remain active.
+
+------------------------------------------------------------
+
+WHY USE DROPOUT?
+
+Without dropout: The network may memorize training data.
+This causes: OVERFITTING
+
+------------------------------------------------------------
+
+OVERFITTING
+
+Training Accuracy: 99%
+Validation Accuracy: 70%
+
+The model memorized instead of learning.
+
+------------------------------------------------------------
+
+HOW DROPOUT WORKS
+
+Training: Some neurons are randomly switched off.
+Testing: All neurons are used.
+
+------------------------------------------------------------
+
+DROPOUT RATE
+
+Dropout Rate specifies how many neurons are removed.
+
+Example:
+Dropout(0.2): 20% removed
+
+------------------------------------------------------------
+
+CHOOSING DROPOUT RATE
+
+Too Small: Dropout = 0.01
+Little effect
+
+Too Large: Dropout = 0.90
+Model learns very poorly
+
+Common Values:
+• 0.2
+• 0.3
+• 0.5
+
+------------------------------------------------------------
+
+ADVANTAGES OF DROPOUT
+
+• Reduces overfitting
+• Improves generalization
+• Makes networks more robust
+
+------------------------------------------------------------
+
+FLATTEN LAYERS
+
+Flatten layers convert multi-dimensional data into a 1D vector.
+
+------------------------------------------------------------
+
+WHY DO WE NEED FLATTEN?
+
+Dense layers accept vectors.
+Images are matrices.
+
+Therefore:
+Image
+↓
+Flatten
+↓
+Vector
+↓
+Dense Layer
+
+------------------------------------------------------------
+
+EXAMPLE
+
+Original:
+[[1,2],
+ [3,4]]
+
+Shape: (2, 2)
+
+After Flatten:
+[1,2,3,4]
+
+Shape: (4,)
+
+------------------------------------------------------------
+
+WHEN IS FLATTEN USED?
+
+Usually between:
+CNN Layers
+↓
+Flatten
+↓
+Dense Layers
+
+------------------------------------------------------------
+
+POOLING LAYERS
+
+Pooling layers reduce image size while preserving important information.
+
+------------------------------------------------------------
+
+WHY USE POOLING?
+
+Benefits:
+• Less computation
+• Less memory
+• Reduced overfitting
+• Focus on important features
+
+------------------------------------------------------------
+
+MAX POOLING
+
+MaxPooling selects the largest value from a region.
+
+------------------------------------------------------------
+
+EXAMPLE
+
+Input:
+1 4
+2 3
+
+Output: 4
+
+------------------------------------------------------------
+
+WHY MAX POOLING?
+
+The largest value usually represents the strongest feature.
+
+Example:
+Strong edge
+Strong corner
+Strong texture
+
+------------------------------------------------------------
+
+MAXPOOLING PARAMETERS
+
+Pool Size: Size of window
+
+Example:
+(2, 2): 2×2 region
+
+Stride: Movement of the window.
+
+Example:
+Stride = 2
+
+Move:
+2 pixels right
+2 pixels down
+
+------------------------------------------------------------
+
+ADVANTAGES OF MAXPOOLING
+
+• Keeps dominant features
+• Reduces image size
+• Most popular pooling method
+
+------------------------------------------------------------
+
+AVERAGE POOLING
+
+Average Pooling calculates the average value.
+
+------------------------------------------------------------
+
+EXAMPLE
+
+Input:
+1 3
+5 7
+
+Average:
+(1+3+5+7)/4
+= 4
+
+------------------------------------------------------------
+
+WHY USE AVERAGE POOLING?
+
+Instead of strongest feature,
+it preserves overall information.
+
+------------------------------------------------------------
+
+MAXPOOLING VS AVERAGEPOOLING
+
+MaxPooling: Keeps strongest feature
+
+Example:
+1 2
+8 5
+
+Output = 8
+
+AveragePooling: Keeps average information
+
+Example:
+1 2
+8 5
+
+Output = 4
+
+------------------------------------------------------------
+
+CONVOLUTIONAL LAYERS (CNN)
+
+Convolutional Layers are the core layers of CNNs.
+They are mainly used for image processing.
+
+------------------------------------------------------------
+
+WHAT IS CONVOLUTION?
+
+Convolution is a mathematical operation that scans an image using a filter.
+
+Filter
+↓
+Moves across image
+↓
+Extracts features
+
+------------------------------------------------------------
+
+WHAT FEATURES ARE DETECTED?
+
+Early CNN Layers Detect:
+• Edges
+• Corners
+• Lines
+
+------------------------------------------------------------
+
+Deeper CNN Layers Detect:
+• Eyes
+• Faces
+• Cars
+• Animals
+
+------------------------------------------------------------
+
+FILTER (KERNEL)
+
+A filter is a small matrix used to scan the image.
+
+Example:
+3×3 Filter
+
+[1 0 1]
+[0 1 0]
+[1 0 1]
+
+------------------------------------------------------------
+
+WHAT DOES A FILTER DO?
+
+The filter multiplies with image pixels.
+Results are summed.
+This creates a Feature Map.
+
+------------------------------------------------------------
+
+FEATURE MAP
+
+A feature map is the output produced by a filter.
+Each filter learns different patterns.
+
+------------------------------------------------------------
+
+FILTERS
+
+Filters = Number of feature detectors.
+
+Example:
+32 Filters
+
+Means: 32 different feature maps are generated.
+
+------------------------------------------------------------
+
+KERNEL SIZE
+
+Kernel Size = Filter dimensions.
+
+Common Choices:
+• (3, 3)
+• (5, 5)
+
+Small kernels are most common.
+
+------------------------------------------------------------
+
+STRIDE
+
+Stride = How far the filter moves.
+Stride = 1
+Move one pixel at a time.
+More detail.
+
+Stride = 2
+Move two pixels at a time.
+Less detail.
+Smaller output.
+
+------------------------------------------------------------
+
+PADDING
+
+Padding adds extra pixels around an image.
+
+------------------------------------------------------------
+
+VALID PADDING
+
+Padding = "valid"
+No extra pixels added.
+Output gets smaller.
+
+------------------------------------------------------------
+
+SAME PADDING
+
+Padding = "same"
+Zeros added around image.
+Output keeps the same size.
+
+------------------------------------------------------------
+
+CNN INPUT SHAPE
+
+Grayscale Image: (28, 28, 1)
+
+28 width
+28 height
+1 channel
+
+RGB Color Image: (224, 224, 3)
+224 width
+224 height
+3 channels:
+• Red
+• Green
+• Blue
+
+------------------------------------------------------------
+
+IMAGE NORMALIZATION
+
+Image pixels are usually: 0 → 255
+Normalized to: 0 → 1
+Formula: pixel / 255
+
+------------------------------------------------------------
+
+WHY NORMALIZE IMAGES?
+
+Benefits:
+• Faster learning
+• Stable gradients
+• Improved accuracy
+
+------------------------------------------------------------
+
+MULTIPLE CNN LAYERS
+
+CNNs usually use many layers.
+
+------------------------------------------------------------
+
+EARLY CNN LAYERS
+
+Learn:
+• Edges
+• Texture
+• Color information
+
+------------------------------------------------------------
+
+MIDDLE CNN LAYERS
+
+Learn:
+• Shapes
+• Patterns
+• Parts of objects
+
+------------------------------------------------------------
+
+DEEP CNN LAYERS
+
+Learn:
+• Faces
+• Cars
+• Animals
+• Complex objects
+
+------------------------------------------------------------
+
+PRETRAINED NETWORKS
+
+Examples:
+• VGG16
+• ResNet
+• EfficientNet
+
+Earlier layers learn simple features.
+
+Deeper layers learn abstract features.
+
+------------------------------------------------------------
+
+CHECKERBOARD ARTIFACT
+
+A common CNN problem during image generation.
+
+Looks like: Square grid patterns appearing in images.
+
+------------------------------------------------------------
+
+CAUSE
+
+Uneven overlap during:
+• Transposed Convolution
+• Strided Convolution
+
+------------------------------------------------------------
+
+SOLUTIONS
+
+• Different stride values
+• Different kernel sizes
+• Bilinear interpolation
+• More training data
 
 ------------------------------------------------------------
