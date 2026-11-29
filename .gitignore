@@ -9,6 +9,10 @@ env/
 ENV/
 .venv/
 
+# TensorBoard
+logs/
+events.out.tfevents.*
+
 # JupyterLab workspace files
 *.jupyterlab-workspace
 
