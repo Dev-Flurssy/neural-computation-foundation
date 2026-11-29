@@ -638,18 +638,9 @@ In an LSTM: return_sequences=True
 returns output from every time step.
 
 Example:
-
-Input:
-
-A B C D
-
-Output:
-
-O1 O2 O3 O4
-
-instead of only:
-
-O4
+Input: A B C D
+Output: O1 O2 O3 O4
+instead of only: O4
 
 Needed when stacking multiple LSTM layers.
 
@@ -660,13 +651,8 @@ TIMEDISTRIBUTED LAYER
 Applies the same Dense layer to every time step.
 
 Example:
-
-Music Notes:
-
-N1 N2 N3 N4
-
+Music Notes: N1 N2 N3 N4
 Prediction generated for every note position.
-
 Used heavily in sequence generation.
 
 ------------------------------------------------------------
@@ -674,7 +660,6 @@ Used heavily in sequence generation.
 WHY ARE RNNs AND LSTMs IMPORTANT?
 
 They allow neural networks to:
-
 • Remember history
 • Process sequences
 • Generate text
@@ -683,3 +668,5 @@ They allow neural networks to:
 • Translate languages
 
 Without recurrent models, many modern AI applications would not exist.
+
+------------------------------------------------------------
