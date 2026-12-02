@@ -1,4 +1,5 @@
 1. tensor
 2. neural_model_introduction
 3. tensorboard
-4. 
+4. hp_params_tuning
+5. network_layer
