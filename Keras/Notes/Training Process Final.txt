@@ -151,7 +151,7 @@ Simple networks may miss important patterns.
 TRANSFORMERS
 
 Transformers are advanced neural network architectures.
-Introduced In: "Attention Is All You Need"
+Introduced In: "Attention Is All You Need" 
 By: Vaswani et al.
 
 ------------------------------------------------------------
@@ -458,11 +458,7 @@ RNNs work well on these datasets.
 ARIMA MODEL
 
 ARIMA is a traditional statistical model for time-series forecasting.
-
-ARIMA stands for:
-AutoRegressive
-Integrated
-Moving Average
+ARIMA stands for: AutoRegressive Integrated Moving Average
 
 ------------------------------------------------------------
 

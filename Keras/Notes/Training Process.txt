@@ -215,9 +215,7 @@ Images are processed in groups called batches.
 
 Example:
 Batch Size = 32
-
-Means:
-32 images are processed together before updating weights.
+Means: 32 images are processed together before updating weights.
 
 Benefits:
 • Faster training
